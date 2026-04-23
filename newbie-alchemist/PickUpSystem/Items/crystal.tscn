@@ -1,0 +1,24 @@
+[gd_scene format=3 uid="uid://ccsaknviim30e"]
+
+[ext_resource type="Script" uid="uid://djbpriyxxaak7" path="res://PickUpSystem/Items/pickable.gd" id="1_ikkoj"]
+[ext_resource type="ArrayMesh" uid="uid://ds32lqlul453t" path="res://PickUpSystem/Meshes/crystal.tres" id="2_54sm6"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_ikkoj"]
+radius = 0.1
+height = 0.46600783
+
+[node name="CrystalSpawner" type="RigidBody3D" unique_id=1359318213 node_paths=PackedStringArray("mesh")]
+script = ExtResource("1_ikkoj")
+mesh = NodePath("Cube")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=289191261]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.05743213, 0.0041132867, 0.010087624)
+shape = SubResource("CapsuleShape3D_ikkoj")
+
+[node name="OmniLight3D" type="OmniLight3D" parent="." unique_id=544909419]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.04124421, 0, 0.004840255)
+light_color = Color(0.13551298, 0.58129704, 0, 1)
+
+[node name="Cube" type="MeshInstance3D" parent="." unique_id=174811353]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.008392163, 0, 0)
+mesh = ExtResource("2_54sm6")

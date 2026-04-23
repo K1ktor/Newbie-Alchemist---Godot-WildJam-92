@@ -1,0 +1,150 @@
+[gd_scene format=3 uid="uid://ry42yil4klbo"]
+
+[ext_resource type="Script" uid="uid://cmqgya3k2k3b6" path="res://settings.gd" id="1_x2hje"]
+[ext_resource type="AudioStream" uid="uid://c083sgsf7v8w5" path="res://Assets/Sounds/pukpukpukpuk.mp3" id="2_nkug2"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_jwo76"]
+content_margin_left = 10.0
+content_margin_top = 10.0
+content_margin_right = 10.0
+content_margin_bottom = 10.0
+bg_color = Color(0.1, 0.1, 0.1, 0.6)
+corner_radius_top_left = 20
+corner_radius_top_right = 20
+corner_radius_bottom_right = 20
+corner_radius_bottom_left = 20
+corner_detail = 5
+
+[node name="Settings" type="Control" unique_id=1602868348]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_x2hje")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=786803447]
+layout_mode = 1
+offset_right = 308.0
+offset_bottom = 266.0
+
+[node name="PanelContainer" type="PanelContainer" parent="VBoxContainer" unique_id=599198833]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_jwo76")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="VBoxContainer/PanelContainer" unique_id=1021578521]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="VBoxContainer/PanelContainer/VBoxContainer" unique_id=1384996735]
+layout_mode = 2
+text = "Audio"
+horizontal_alignment = 1
+
+[node name="Master" type="HBoxContainer" parent="VBoxContainer/PanelContainer/VBoxContainer" unique_id=1737733312]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="VBoxContainer/PanelContainer/VBoxContainer/Master" unique_id=189466713]
+custom_minimum_size = Vector2(100, 0)
+layout_mode = 2
+text = "Master"
+
+[node name="HSlider" type="HSlider" parent="VBoxContainer/PanelContainer/VBoxContainer/Master" unique_id=1565180914]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+max_value = 1.0
+step = 0.01
+value = 1.0
+
+[node name="music" type="HBoxContainer" parent="VBoxContainer/PanelContainer/VBoxContainer" unique_id=82129481]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="VBoxContainer/PanelContainer/VBoxContainer/music" unique_id=1539239941]
+custom_minimum_size = Vector2(100, 0)
+layout_mode = 2
+text = "Music"
+
+[node name="HSlider" type="HSlider" parent="VBoxContainer/PanelContainer/VBoxContainer/music" unique_id=1695650457]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+max_value = 1.0
+step = 0.01
+value = 1.0
+
+[node name="SFX" type="HBoxContainer" parent="VBoxContainer/PanelContainer/VBoxContainer" unique_id=693959627]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="VBoxContainer/PanelContainer/VBoxContainer/SFX" unique_id=586507196]
+custom_minimum_size = Vector2(100, 0)
+layout_mode = 2
+text = "SFX"
+
+[node name="HSlider" type="HSlider" parent="VBoxContainer/PanelContainer/VBoxContainer/SFX" unique_id=2115502179]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+max_value = 1.0
+step = 0.01
+value = 1.0
+
+[node name="PanelContainer2" type="PanelContainer" parent="VBoxContainer" unique_id=1691959516]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_jwo76")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="VBoxContainer/PanelContainer2" unique_id=1069013692]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="VBoxContainer/PanelContainer2/VBoxContainer" unique_id=828291610]
+layout_mode = 2
+text = "Gameplay"
+horizontal_alignment = 1
+
+[node name="music" type="HBoxContainer" parent="VBoxContainer/PanelContainer2/VBoxContainer" unique_id=1991877975]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="VBoxContainer/PanelContainer2/VBoxContainer/music" unique_id=1388574605]
+custom_minimum_size = Vector2(100, 0)
+layout_mode = 2
+text = "Sensitivity"
+
+[node name="HSlider" type="HSlider" parent="VBoxContainer/PanelContainer2/VBoxContainer/music" unique_id=821620871]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+min_value = 0.1
+max_value = 3.0
+step = 0.1
+value = 1.1
+
+[node name="PanelContainer3" type="PanelContainer" parent="VBoxContainer" unique_id=943984505]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_jwo76")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="VBoxContainer/PanelContainer3" unique_id=1562247146]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="VBoxContainer/PanelContainer3/VBoxContainer" unique_id=420657737]
+layout_mode = 2
+text = "Video"
+horizontal_alignment = 1
+
+[node name="music" type="HBoxContainer" parent="VBoxContainer/PanelContainer3/VBoxContainer" unique_id=102254412]
+layout_mode = 2
+size_flags_horizontal = 4
+
+[node name="Label" type="Label" parent="VBoxContainer/PanelContainer3/VBoxContainer/music" unique_id=1765335841]
+custom_minimum_size = Vector2(100, 0)
+layout_mode = 2
+text = "Fullscreen"
+
+[node name="HSlider" type="CheckBox" parent="VBoxContainer/PanelContainer3/VBoxContainer/music" unique_id=2017821319]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+button_pressed = true
+
+[node name="change_sound" type="AudioStreamPlayer" parent="." unique_id=125262855]
+stream = ExtResource("2_nkug2")
+bus = &"SFX"

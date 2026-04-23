@@ -1,0 +1,147 @@
+[gd_scene format=3 uid="uid://bmwpfxtxh4l1o"]
+
+[ext_resource type="PackedScene" uid="uid://cuc4o7fpr1rdj" path="res://Assets/cauldron.glb" id="1_mm8dj"]
+[ext_resource type="Script" uid="uid://tmqfq47mqeyq" path="res://PickUpSystem/caouldron.gd" id="2_ie66r"]
+[ext_resource type="Script" uid="uid://cww8prxmfwjjk" path="res://PickUpSystem/pip_container.gd" id="3_oe5tl"]
+
+[sub_resource type="Gradient" id="Gradient_ie66r"]
+offsets = PackedFloat32Array(0, 0.51269037, 0.9974619)
+colors = PackedColorArray(0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_kry3j"]
+gradient = SubResource("Gradient_ie66r")
+
+[sub_resource type="Curve" id="Curve_oe5tl"]
+_limits = [0.0, 100.0, 0.0, 1.0]
+_data = [Vector2(0, 87.57962), 0.0, 0.0, 0, 0, Vector2(0.29285714, 44.404), 0.0, 0.0, 0, 0, Vector2(0.40238097, 52.09281), 0.0, 0.0, 0, 0, Vector2(0.4809524, 47.952682), 0.0, 0.0, 0, 0, Vector2(0.5380953, 74.567795), 0.0, 0.0, 0, 0, Vector2(0.702381, 49.727024), 264.434, 264.434, 0, 0, Vector2(0.8619048, 29.617828), 0.0, 0.0, 0, 0]
+point_count = 7
+
+[sub_resource type="CurveTexture" id="CurveTexture_6bp64"]
+curve = SubResource("Curve_oe5tl")
+
+[sub_resource type="Curve" id="Curve_x5i3g"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(0.6, 0.64513195), 2.6680815, 2.6680815, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="CurveTexture" id="CurveTexture_kry3j"]
+curve = SubResource("Curve_x5i3g")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_1vgcv"]
+emission_shape = 3
+emission_box_extents = Vector3(0.265, 0.24, 0.02)
+direction = Vector3(0, 1, 0)
+gravity = Vector3(0, 1, 0)
+scale_min = 0.5
+scale_curve = SubResource("CurveTexture_kry3j")
+color_ramp = SubResource("GradientTexture1D_kry3j")
+emission_curve = SubResource("CurveTexture_6bp64")
+turbulence_enabled = true
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_kry3j"]
+transparency = 1
+vertex_color_use_as_albedo = true
+albedo_color = Color(0.26379815, 0.605998, 0, 1)
+emission_enabled = true
+emission = Color(0.49117637, 0.9564943, 3.85046e-07, 1)
+
+[sub_resource type="SphereMesh" id="SphereMesh_xpogt"]
+material = SubResource("StandardMaterial3D_kry3j")
+radius = 0.01
+height = 0.02
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_mm8dj"]
+height = 0.5845032
+radius = 0.40771484
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_oe5tl"]
+height = 0.21478271
+radius = 0.3
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_oe5tl"]
+transparency = 1
+albedo_color = Color(0.08235294, 0.80784315, 0.3254902, 0.72156864)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_x5i3g"]
+transparency = 1
+albedo_color = Color(1, 1, 1, 0.23529412)
+
+[sub_resource type="SphereMesh" id="SphereMesh_oe5tl"]
+radius = 0.05
+height = 0.1
+
+[node name="cauldron" type="Node3D" unique_id=1225836033]
+script = ExtResource("2_ie66r")
+
+[node name="cauldron" parent="." unique_id=1829232126 instance=ExtResource("1_mm8dj")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.12568244, 0, 0)
+
+[node name="OmniLight3D2" type="OmniLight3D" parent="." unique_id=47041079]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6105519, 0)
+light_color = Color(0.4728685, 0.86858064, 0.29346204, 1)
+light_indirect_energy = 0.0
+
+[node name="GPUParticles3D" type="GPUParticles3D" parent="." unique_id=1680042092]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0.6105519, 0)
+amount = 20
+process_material = SubResource("ParticleProcessMaterial_1vgcv")
+draw_pass_1 = SubResource("SphereMesh_xpogt")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="." unique_id=710105879]
+collision_layer = 3
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D" unique_id=94272937]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.30293274, 0)
+shape = SubResource("CylinderShape3D_mm8dj")
+
+[node name="Area3D" type="Area3D" parent="." unique_id=2071946065]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D" unique_id=691138936]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6854106, 0)
+shape = SubResource("CylinderShape3D_oe5tl")
+
+[node name="Node3D" type="Node3D" parent="." unique_id=2003136558]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.0420775, 0)
+
+[node name="PipContainer" type="Node3D" parent="." unique_id=1827816209]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.7486882, 0.44658446)
+script = ExtResource("3_oe5tl")
+filled_material = SubResource("StandardMaterial3D_oe5tl")
+empty_material = SubResource("StandardMaterial3D_x5i3g")
+
+[node name="Pip" type="Node3D" parent="PipContainer" unique_id=496575788]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.2684491, 0.031961262)
+
+[node name="PipLight" type="OmniLight3D" parent="PipContainer/Pip" unique_id=1599794434]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.035479605)
+light_color = Color(0, 0.6197409, 0.23191476, 1)
+light_energy = 0.3
+
+[node name="PipMesh" type="MeshInstance3D" parent="PipContainer/Pip" unique_id=80639860]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.045786202)
+mesh = SubResource("SphereMesh_oe5tl")
+
+[node name="Pip2" type="Node3D" parent="PipContainer" unique_id=43286512]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.13075307, -0.2684491, 0.004912317)
+
+[node name="PipLight" type="OmniLight3D" parent="PipContainer/Pip2" unique_id=243375177]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.035479605)
+light_color = Color(0, 0.6197409, 0.23191476, 1)
+light_energy = 0.3
+
+[node name="PipMesh" type="MeshInstance3D" parent="PipContainer/Pip2" unique_id=1517724261]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.045786202)
+mesh = SubResource("SphereMesh_oe5tl")
+
+[node name="Pip3" type="Node3D" parent="PipContainer" unique_id=2031490612]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.13851094, -0.2684491, 0.004912317)
+
+[node name="PipLight" type="OmniLight3D" parent="PipContainer/Pip3" unique_id=1425973967]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.035479605)
+light_color = Color(0, 0.6197409, 0.23191476, 1)
+light_energy = 0.3
+
+[node name="PipMesh" type="MeshInstance3D" parent="PipContainer/Pip3" unique_id=126804281]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.045786202)
+mesh = SubResource("SphereMesh_oe5tl")
+
+[connection signal="body_entered" from="Area3D" to="." method="_on_area_3d_body_entered"]

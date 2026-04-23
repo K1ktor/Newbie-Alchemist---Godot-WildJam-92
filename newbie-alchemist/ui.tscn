@@ -1,0 +1,68 @@
+[gd_scene format=3 uid="uid://md0yuypjyuqb"]
+
+[ext_resource type="Script" uid="uid://betky26tsw0r" path="res://center_container.gd" id="1_fyqef"]
+[ext_resource type="Script" uid="uid://ber72t8ted3rf" path="res://new_potion.gd" id="2_m6e0p"]
+[ext_resource type="AudioStream" uid="uid://cecr8at2madsk" path="res://Assets/Sounds/pencill_sound.mp3" id="3_27fn8"]
+[ext_resource type="FontFile" uid="uid://c4r1vl3erg8mi" path="res://Assets/Comforter-Regular.ttf" id="4_nltto"]
+[ext_resource type="Script" uid="uid://ucgm87ymjg4k" path="res://coins_label.gd" id="5_ibotj"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_fyqef"]
+font_size = 36
+font_color = Color(1, 1, 1, 0)
+
+[sub_resource type="LabelSettings" id="LabelSettings_ibotj"]
+font = ExtResource("4_nltto")
+font_size = 78
+
+[node name="UI" type="Control" unique_id=243116040]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="CenterContainer" type="CenterContainer" parent="." unique_id=276961610]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("1_fyqef")
+
+[node name="Label" type="Label" parent="." unique_id=964043425]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -256.5
+offset_top = -178.58499
+offset_right = 256.5
+offset_bottom = -128.3349
+grow_horizontal = 2
+grow_vertical = 0
+text = "New Potion Discovered! (TAB)"
+label_settings = SubResource("LabelSettings_fyqef")
+script = ExtResource("2_m6e0p")
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=78366940]
+stream = ExtResource("3_27fn8")
+volume_db = 10.0
+bus = &"SFX"
+
+[node name="coins" type="Label" parent="." unique_id=137015478]
+layout_mode = 0
+offset_left = 62.0
+offset_top = 40.0
+offset_right = 282.0
+offset_bottom = 152.125
+text = "Coins: 0"
+label_settings = SubResource("LabelSettings_ibotj")
+script = ExtResource("5_ibotj")

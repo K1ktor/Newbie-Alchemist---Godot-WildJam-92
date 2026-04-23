@@ -1,0 +1,86 @@
+[gd_scene format=3 uid="uid://fopiwt6c2g7u"]
+
+[ext_resource type="Script" uid="uid://cjygr1mx1g8ug" path="res://pause_menu.gd" id="1_05uyy"]
+[ext_resource type="PackedScene" uid="uid://ry42yil4klbo" path="res://settings.tscn" id="2_nwcfo"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_d3xb4"]
+draw_center = false
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_mxa3g"]
+draw_center = false
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_e8sti"]
+draw_center = false
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_q2yj1"]
+draw_center = false
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_a32ks"]
+draw_center = false
+
+[sub_resource type="Theme" id="Theme_g7dbl"]
+
+[node name="PauseMenu" type="Control" unique_id=1722277273]
+process_mode = 3
+visible = false
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_05uyy")
+
+[node name="VBoxContainer2" type="VBoxContainer" parent="." unique_id=634717705]
+layout_mode = 1
+offset_left = 100.0
+offset_top = 100.0
+offset_right = 468.99994
+offset_bottom = 354.0
+
+[node name="Label" type="Label" parent="VBoxContainer2" unique_id=1144699735]
+layout_mode = 2
+text = "Paused!"
+horizontal_alignment = 1
+
+[node name="resume" type="Button" parent="VBoxContainer2" unique_id=1356460219]
+layout_mode = 2
+mouse_default_cursor_shape = 2
+theme_override_colors/font_color = Color(0.8745098, 0.8745098, 0.8745098, 0.6156863)
+theme_override_constants/h_separation = 0
+theme_override_font_sizes/font_size = 80
+theme_override_styles/normal = SubResource("StyleBoxFlat_d3xb4")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_mxa3g")
+theme_override_styles/hover = SubResource("StyleBoxFlat_e8sti")
+theme_override_styles/disabled = SubResource("StyleBoxFlat_q2yj1")
+theme_override_styles/focus = SubResource("StyleBoxFlat_a32ks")
+text = "RESUME"
+
+[node name="quit" type="Button" parent="VBoxContainer2" unique_id=1845978365]
+layout_mode = 2
+mouse_default_cursor_shape = 2
+theme = SubResource("Theme_g7dbl")
+theme_override_colors/font_color = Color(0.8745098, 0.8745098, 0.8745098, 0.6156863)
+theme_override_font_sizes/font_size = 80
+theme_override_styles/normal = SubResource("StyleBoxFlat_d3xb4")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_mxa3g")
+theme_override_styles/hover = SubResource("StyleBoxFlat_e8sti")
+theme_override_styles/disabled = SubResource("StyleBoxFlat_q2yj1")
+theme_override_styles/focus = SubResource("StyleBoxFlat_a32ks")
+text = "QUIT
+"
+
+[node name="Settings" parent="." unique_id=1602868348 instance=ExtResource("2_nwcfo")]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_bottom = 0.0
+offset_left = -452.0
+offset_top = 100.0
+offset_right = -452.0
+offset_bottom = 100.0
+grow_horizontal = 0
+grow_vertical = 1
+
+[connection signal="pressed" from="VBoxContainer2/resume" to="." method="_on_resume_pressed"]
+[connection signal="pressed" from="VBoxContainer2/quit" to="." method="_on_quit_pressed"]

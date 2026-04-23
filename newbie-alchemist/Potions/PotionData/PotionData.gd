@@ -1,0 +1,2 @@
+extends PickableData
+class_name PotionData

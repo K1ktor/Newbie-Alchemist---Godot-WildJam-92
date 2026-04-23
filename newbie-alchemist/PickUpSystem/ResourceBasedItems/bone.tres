@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="PickableData" format=3 uid="uid://bhsostxwuw7wp"]
+
+[ext_resource type="ArrayMesh" uid="uid://b4clkh8ycf6fn" path="res://PickUpSystem/Meshes/bone.tres" id="1_gn6mw"]
+[ext_resource type="Script" uid="uid://bvf575blkyw56" path="res://PickUpSystem/ResourceBasedItems/PickableData.gd" id="1_yq2lm"]
+[ext_resource type="AudioStream" uid="uid://cnebkukx4ubll" path="res://Assets/Sounds/cauldron.mp3" id="3_g4qku"]
+
+[resource]
+script = ExtResource("1_yq2lm")
+name = "Bone"
+id = "bone"
+mesh = ExtResource("1_gn6mw")
+desrciption = "Bony"
+tags = Dictionary[String, int]({
+"curse": 2,
+"death": 3
+})
+metadata/_custom_type_script = "uid://bvf575blkyw56"

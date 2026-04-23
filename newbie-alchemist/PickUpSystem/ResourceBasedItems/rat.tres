@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="PickableData" format=3 uid="uid://bpwp2cm7suvsl"]
+
+[ext_resource type="ArrayMesh" uid="uid://dywudvc6jljkf" path="res://PickUpSystem/Meshes/mouse.tres" id="1_6ebf2"]
+[ext_resource type="Script" uid="uid://bvf575blkyw56" path="res://PickUpSystem/ResourceBasedItems/PickableData.gd" id="1_6pbi0"]
+[ext_resource type="AudioStream" uid="uid://cnebkukx4ubll" path="res://Assets/Sounds/cauldron.mp3" id="2_6ebf2"]
+
+[resource]
+script = ExtResource("1_6pbi0")
+name = "Rat"
+id = "rat"
+mesh = ExtResource("1_6ebf2")
+tags = Dictionary[String, int]({
+"air": 1,
+"curse": 1,
+"death": 1,
+"health": 1,
+"mana": 1,
+"vision": 1
+})
+metadata/_custom_type_script = "uid://bvf575blkyw56"

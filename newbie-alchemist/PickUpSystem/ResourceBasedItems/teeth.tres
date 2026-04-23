@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="PickableData" format=3 uid="uid://cvvx72v4gjy11"]
+
+[ext_resource type="ArrayMesh" uid="uid://d2pt8wh4pc1b3" path="res://PickUpSystem/Meshes/teeth.tres" id="1_bva3k"]
+[ext_resource type="Script" uid="uid://bvf575blkyw56" path="res://PickUpSystem/ResourceBasedItems/PickableData.gd" id="1_g4h3c"]
+[ext_resource type="AudioStream" uid="uid://cnebkukx4ubll" path="res://Assets/Sounds/cauldron.mp3" id="2_bva3k"]
+
+[resource]
+script = ExtResource("1_g4h3c")
+name = "Tooth"
+id = "tooth"
+mesh = ExtResource("1_bva3k")
+tags = Dictionary[String, int]({
+"curse": 3,
+"death": 2,
+"vision": 1
+})
+metadata/_custom_type_script = "uid://bvf575blkyw56"

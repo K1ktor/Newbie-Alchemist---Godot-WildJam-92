@@ -1,0 +1,65 @@
+[gd_scene format=3 uid="uid://bmyjmlibed2v4"]
+
+[ext_resource type="Script" uid="uid://deivkmlcrmofo" path="res://OtherPlayer/Scripts/player.gd" id="1_l8h54"]
+[ext_resource type="Resource" uid="uid://c6cglbaqdr8jh" path="res://OtherPlayer/Data/player_data.tres" id="2_4ntmi"]
+[ext_resource type="Script" uid="uid://8tqn8rrrm2vp" path="res://OtherPlayer/Scripts/head.gd" id="3_btcbx"]
+[ext_resource type="Script" uid="uid://dpg1wvy48epwy" path="res://OtherPlayer/Scripts/head_anchor.gd" id="3_gwnis"]
+[ext_resource type="Script" uid="uid://wygedmq1fl1s" path="res://OtherPlayer/StateMachine/state_machine.gd" id="5_fhl08"]
+[ext_resource type="Script" uid="uid://cty1mkmptr3al" path="res://OtherPlayer/ray_cast_3d.gd" id="5_sxpts"]
+[ext_resource type="Script" uid="uid://dc0u73dfy6xat" path="res://OtherPlayer/camera_3d.gd" id="5_yab5m"]
+[ext_resource type="Script" uid="uid://ca12tavs64f4a" path="res://OtherPlayer/States/idle_state.gd" id="6_vtle1"]
+[ext_resource type="Script" uid="uid://benrk41g2hu1g" path="res://OtherPlayer/States/move_state.gd" id="7_vtle1"]
+[ext_resource type="AudioStream" uid="uid://c44ssv2ak71x" path="res://Assets/Sounds/poof.mp3" id="9_inx81"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_4ntmi"]
+radius = 0.25
+
+[sub_resource type="CameraAttributesPractical" id="CameraAttributesPractical_sxpts"]
+dof_blur_far_enabled = true
+
+[node name="Node3D" type="CharacterBody3D" unique_id=440221559 groups=["Player"]]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 0, 0)
+collision_layer = 2
+collision_mask = 2
+script = ExtResource("1_l8h54")
+data = ExtResource("2_4ntmi")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=72947057]
+shape = SubResource("CapsuleShape3D_4ntmi")
+
+[node name="HeadAnchor" type="Marker3D" parent="." unique_id=946538744]
+script = ExtResource("3_gwnis")
+
+[node name="Head" type="Node3D" parent="." unique_id=2112510475 node_paths=PackedStringArray("anchor")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 0, 0)
+top_level = true
+script = ExtResource("3_btcbx")
+anchor = NodePath("../HeadAnchor")
+
+[node name="Camera3D" type="Camera3D" parent="Head" unique_id=228817194]
+attributes = SubResource("CameraAttributesPractical_sxpts")
+script = ExtResource("5_yab5m")
+
+[node name="RayCast3D" type="RayCast3D" parent="Head/Camera3D" unique_id=351163990]
+target_position = Vector3(0, 0, -2)
+collision_mask = 5
+script = ExtResource("5_sxpts")
+
+[node name="StateMachine" type="Node" parent="." unique_id=1127775921 node_paths=PackedStringArray("initial_state")]
+script = ExtResource("5_fhl08")
+initial_state = NodePath("IdleState")
+metadata/_custom_type_script = "uid://wygedmq1fl1s"
+
+[node name="IdleState" type="Node" parent="StateMachine" unique_id=1369147136 node_paths=PackedStringArray("move_state")]
+script = ExtResource("6_vtle1")
+move_state = NodePath("../MoveState")
+
+[node name="MoveState" type="Node" parent="StateMachine" unique_id=268092894 node_paths=PackedStringArray("idle_state")]
+script = ExtResource("7_vtle1")
+idle_state = NodePath("../IdleState")
+
+[node name="PickUpAudio" type="AudioStreamPlayer3D" parent="." unique_id=1377712450]
+stream = ExtResource("9_inx81")
+volume_db = -10.0
+pitch_scale = 1.4
+bus = &"SFX"

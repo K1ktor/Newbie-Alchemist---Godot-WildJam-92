@@ -1,0 +1,87 @@
+[gd_resource type="Resource" script_class="NPCReactionTable" format=3 uid="uid://cgqy4eqlodbrv"]
+
+[ext_resource type="Script" uid="uid://cb4ii2y60uik7" path="res://NPC/Reactions/NPCReaction.gd" id="1_r6qx6"]
+[ext_resource type="Script" uid="uid://lqhn701xya8y" path="res://NPC/Reactions/NPCReactionTable.gd" id="2_fu8dx"]
+
+[sub_resource type="Resource" id="Resource_r6qx6"]
+script = ExtResource("1_r6qx6")
+item_id = "bone"
+response = "I am not a dog"
+metadata/_custom_type_script = "uid://cb4ii2y60uik7"
+
+[sub_resource type="Resource" id="Resource_fu8dx"]
+script = ExtResource("1_r6qx6")
+item_id = "crystal"
+response = "Oh shiny, but I aint eating that"
+metadata/_custom_type_script = "uid://cb4ii2y60uik7"
+
+[sub_resource type="Resource" id="Resource_4pp28"]
+script = ExtResource("1_r6qx6")
+item_id = "blue_mushroom"
+response = "Uh, you shure its edible?"
+metadata/_custom_type_script = "uid://cb4ii2y60uik7"
+
+[sub_resource type="Resource" id="Resource_tgv4j"]
+script = ExtResource("1_r6qx6")
+item_id = "candle"
+response = "You want me to eat a candle?"
+metadata/_custom_type_script = "uid://cb4ii2y60uik7"
+
+[sub_resource type="Resource" id="Resource_xsjpx"]
+script = ExtResource("1_r6qx6")
+item_id = "eye"
+response = "...whose is this?"
+metadata/_custom_type_script = "uid://cb4ii2y60uik7"
+
+[sub_resource type="Resource" id="Resource_57cyr"]
+script = ExtResource("1_r6qx6")
+item_id = "rat"
+response = "IT'S STILL WARM!"
+metadata/_custom_type_script = "uid://cb4ii2y60uik7"
+
+[sub_resource type="Resource" id="Resource_h71rr"]
+script = ExtResource("1_r6qx6")
+item_id = "tooth"
+response = "This is someone else's tooth. I can tell"
+metadata/_custom_type_script = "uid://cb4ii2y60uik7"
+
+[sub_resource type="Resource" id="Resource_aevw3"]
+script = ExtResource("1_r6qx6")
+item_id = "potion_healing"
+response = "I feel strangely healthy"
+metadata/_custom_type_script = "uid://cb4ii2y60uik7"
+
+[sub_resource type="Resource" id="Resource_xensv"]
+script = ExtResource("1_r6qx6")
+item_id = "potion_blindness"
+response = "I can't see anything!"
+metadata/_custom_type_script = "uid://cb4ii2y60uik7"
+
+[sub_resource type="Resource" id="Resource_fgv7i"]
+script = ExtResource("1_r6qx6")
+item_id = "potion_levitation"
+response = "I'm floating?"
+metadata/_custom_type_script = "uid://cb4ii2y60uik7"
+
+[sub_resource type="Resource" id="Resource_qdedp"]
+script = ExtResource("1_r6qx6")
+item_id = "potion_ghost"
+response = "I can see through my hands!"
+metadata/_custom_type_script = "uid://cb4ii2y60uik7"
+
+[sub_resource type="Resource" id="Resource_sk6ao"]
+script = ExtResource("1_r6qx6")
+item_id = "potion_giant"
+response = "Everything got smaller?"
+metadata/_custom_type_script = "uid://cb4ii2y60uik7"
+
+[sub_resource type="Resource" id="Resource_hd8a3"]
+script = ExtResource("1_r6qx6")
+item_id = "potion_explosion"
+response = "WHERES MY HEAD?!"
+metadata/_custom_type_script = "uid://cb4ii2y60uik7"
+
+[resource]
+script = ExtResource("2_fu8dx")
+reactions = Array[ExtResource("1_r6qx6")]([SubResource("Resource_r6qx6"), SubResource("Resource_fu8dx"), SubResource("Resource_4pp28"), SubResource("Resource_tgv4j"), SubResource("Resource_xsjpx"), SubResource("Resource_57cyr"), SubResource("Resource_h71rr"), SubResource("Resource_aevw3"), SubResource("Resource_xensv"), SubResource("Resource_fgv7i"), SubResource("Resource_qdedp"), SubResource("Resource_sk6ao"), SubResource("Resource_hd8a3")])
+metadata/_custom_type_script = "uid://lqhn701xya8y"

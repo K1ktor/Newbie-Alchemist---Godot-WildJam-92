@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="PickableData" format=3 uid="uid://e6udfg7tuhdg"]
+
+[ext_resource type="ArrayMesh" uid="uid://by8dv10wa2ynf" path="res://PickUpSystem/Meshes/mushroom.tres" id="1_jj0xn"]
+[ext_resource type="Script" uid="uid://bvf575blkyw56" path="res://PickUpSystem/ResourceBasedItems/PickableData.gd" id="1_wu1u5"]
+[ext_resource type="AudioStream" uid="uid://cnebkukx4ubll" path="res://Assets/Sounds/cauldron.mp3" id="3_y6a8g"]
+
+[resource]
+script = ExtResource("1_wu1u5")
+name = "Mushroom"
+id = "blue_mushroom"
+mesh = ExtResource("1_jj0xn")
+desrciption = "Kinda blue kekw"
+tags = Dictionary[String, int]({
+"health": 1,
+"mana": 3,
+"vision": 1
+})
+metadata/_custom_type_script = "uid://bvf575blkyw56"

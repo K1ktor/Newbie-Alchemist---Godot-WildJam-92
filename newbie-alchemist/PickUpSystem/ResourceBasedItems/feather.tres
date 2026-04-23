@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="PickableData" format=3 uid="uid://vf6v6uurwgau"]
+
+[ext_resource type="Script" uid="uid://bvf575blkyw56" path="res://PickUpSystem/ResourceBasedItems/PickableData.gd" id="1_admkl"]
+[ext_resource type="ArrayMesh" uid="uid://cooyfigqxhus0" path="res://PickUpSystem/Meshes/feather.tres" id="1_xw2as"]
+[ext_resource type="AudioStream" uid="uid://cnebkukx4ubll" path="res://Assets/Sounds/cauldron.mp3" id="2_xw2as"]
+
+[resource]
+script = ExtResource("1_admkl")
+name = "Feather"
+id = "feather"
+mesh = ExtResource("1_xw2as")
+tags = Dictionary[String, int]({
+"air": 3,
+"health": 1,
+"mana": 1
+})
+metadata/_custom_type_script = "uid://bvf575blkyw56"

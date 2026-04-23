@@ -1,0 +1,33 @@
+[gd_scene format=3 uid="uid://doh57xo13r2dp"]
+
+[ext_resource type="Script" uid="uid://c25ka1u1qxjlg" path="res://Potions/potion.gd" id="1_174ht"]
+[ext_resource type="Resource" uid="uid://byj1dr36w6dw8" path="res://Potions/PotionData/healing_potion.tres" id="2_dou5u"]
+[ext_resource type="FontFile" uid="uid://c4r1vl3erg8mi" path="res://Assets/Comforter-Regular.ttf" id="3_8parx"]
+
+[node name="Potion" type="RigidBody3D" unique_id=673170826]
+collision_layer = 4
+contact_monitor = true
+max_contacts_reported = 1
+script = ExtResource("1_174ht")
+data = ExtResource("2_dou5u")
+
+[node name="Label3D" type="Label3D" parent="." unique_id=845055118]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.28207737, 0)
+top_level = true
+visible = false
+billboard = 1
+text = "sds"
+font = ExtResource("3_8parx")
+font_size = 24
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=792087675]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=526625157]
+
+[node name="AudioStreamPlayer3D" type="AudioStreamPlayer3D" parent="." unique_id=250183697]
+bus = &"SFX"
+
+[node name="audio" type="AudioStreamPlayer3D" parent="." unique_id=841210687]
+bus = &"SFX"
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

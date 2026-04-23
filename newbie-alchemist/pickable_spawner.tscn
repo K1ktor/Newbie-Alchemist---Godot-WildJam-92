@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://bvr53qey17i7k"]
+
+[ext_resource type="Script" uid="uid://5n4ysbqnf3cd" path="res://pickable_spawner.gd" id="1_gngcc"]
+
+[node name="PickableSpawner" type="Node3D" unique_id=244208023]
+script = ExtResource("1_gngcc")

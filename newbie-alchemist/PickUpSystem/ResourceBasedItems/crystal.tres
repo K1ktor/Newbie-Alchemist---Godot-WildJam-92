@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="PickableData" format=3 uid="uid://dv0y7bqtmf8dc"]
+
+[ext_resource type="ArrayMesh" uid="uid://ds32lqlul453t" path="res://PickUpSystem/Meshes/crystal.tres" id="1_6ocm2"]
+[ext_resource type="Script" uid="uid://bvf575blkyw56" path="res://PickUpSystem/ResourceBasedItems/PickableData.gd" id="1_iqrko"]
+[ext_resource type="AudioStream" uid="uid://cnebkukx4ubll" path="res://Assets/Sounds/cauldron.mp3" id="3_q2kf8"]
+
+[resource]
+script = ExtResource("1_iqrko")
+name = "Crystal"
+id = "crystal"
+mesh = ExtResource("1_6ocm2")
+desrciption = "Shiny"
+tags = Dictionary[String, int]({
+"air": 1,
+"health": 2,
+"mana": 1
+})
+metadata/_custom_type_script = "uid://bvf575blkyw56"

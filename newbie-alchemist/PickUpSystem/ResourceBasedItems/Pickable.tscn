@@ -1,0 +1,36 @@
+[gd_scene format=3 uid="uid://d3px22pemb03j"]
+
+[ext_resource type="Script" uid="uid://djbpriyxxaak7" path="res://PickUpSystem/Items/pickable.gd" id="1_7efqw"]
+[ext_resource type="FontFile" uid="uid://c4r1vl3erg8mi" path="res://Assets/Comforter-Regular.ttf" id="2_ofjyv"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_7efqw"]
+size = Vector3(0.3154297, 0.28710938, 0.34155273)
+
+[node name="Pickable" type="RigidBody3D" unique_id=1997849149]
+collision_layer = 4
+freeze = true
+contact_monitor = true
+max_contacts_reported = 1
+script = ExtResource("1_7efqw")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=809710714]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1151111529]
+shape = SubResource("BoxShape3D_7efqw")
+
+[node name="Label3D" type="Label3D" parent="." unique_id=1207601316]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.3, 0)
+top_level = true
+visible = false
+billboard = 1
+no_depth_test = true
+text = "asdasdasd"
+font = ExtResource("2_ofjyv")
+font_size = 24
+outline_size = 18
+language = "Polish"
+
+[node name="audio" type="AudioStreamPlayer3D" parent="." unique_id=1958118188]
+bus = &"SFX"
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

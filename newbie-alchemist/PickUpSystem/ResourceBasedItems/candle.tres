@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="PickableData" format=3 uid="uid://dgqcxtmnc0kay"]
+
+[ext_resource type="ArrayMesh" uid="uid://djkth10hudbdi" path="res://PickUpSystem/Meshes/candle.tres" id="1_h47xa"]
+[ext_resource type="Script" uid="uid://bvf575blkyw56" path="res://PickUpSystem/ResourceBasedItems/PickableData.gd" id="1_sbkwn"]
+[ext_resource type="AudioStream" uid="uid://cnebkukx4ubll" path="res://Assets/Sounds/cauldron.mp3" id="2_h47xa"]
+
+[resource]
+script = ExtResource("1_sbkwn")
+name = "Candle"
+id = "candle"
+mesh = ExtResource("1_h47xa")
+tags = Dictionary[String, int]({
+"air": 1,
+"death": 1,
+"mana": 2,
+"vision": 3
+})
+metadata/_custom_type_script = "uid://bvf575blkyw56"

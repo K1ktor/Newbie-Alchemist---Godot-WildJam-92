@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="PickableData" format=3 uid="uid://drs2hvb5ngjcc"]
+
+[ext_resource type="Script" uid="uid://bvf575blkyw56" path="res://PickUpSystem/ResourceBasedItems/PickableData.gd" id="1_bl3wn"]
+[ext_resource type="ArrayMesh" uid="uid://b4gbh4feanbli" path="res://PickUpSystem/Meshes/eye.tres" id="1_muyts"]
+[ext_resource type="AudioStream" uid="uid://cnebkukx4ubll" path="res://Assets/Sounds/cauldron.mp3" id="2_muyts"]
+
+[resource]
+script = ExtResource("1_bl3wn")
+name = "Eye "
+id = "eye"
+mesh = ExtResource("1_muyts")
+tags = Dictionary[String, int]({
+"curse": 1,
+"death": 1,
+"mana": 1,
+"vision": 3
+})
+metadata/_custom_type_script = "uid://bvf575blkyw56"

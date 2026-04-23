@@ -1,0 +1,52 @@
+[gd_scene format=3 uid="uid://beurbwu688wd1"]
+
+[ext_resource type="Script" uid="uid://ce6i7xbcdvyiu" path="res://recipe_tab.gd" id="1_gvoj6"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_gvoj6"]
+font_size = 27
+font_color = Color(1, 1, 1, 0.15294118)
+
+[node name="RecipeTab" type="Control" unique_id=802353508]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_gvoj6")
+
+[node name="Panel" type="PanelContainer" parent="." unique_id=345632950]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -294.0
+offset_top = -271.0
+offset_right = 294.0
+offset_bottom = 271.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Label" type="Label" parent="Panel" unique_id=2128344709]
+layout_mode = 2
+text = "TAB to close"
+label_settings = SubResource("LabelSettings_gvoj6")
+horizontal_alignment = 1
+
+[node name="HBoxContainer" type="HBoxContainer" parent="Panel" unique_id=173622898]
+layout_mode = 2
+
+[node name="VBoxContainer2" type="VBoxContainer" parent="Panel/HBoxContainer" unique_id=303167918]
+custom_minimum_size = Vector2(200, 0)
+layout_mode = 2
+size_flags_horizontal = 4
+
+[node name="VSeparator" type="VSeparator" parent="Panel/HBoxContainer" unique_id=574561201]
+layout_mode = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Panel/HBoxContainer" unique_id=1131415717]
+custom_minimum_size = Vector2(200, 0)
+layout_mode = 2
+size_flags_horizontal = 4

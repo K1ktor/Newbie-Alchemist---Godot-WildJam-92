@@ -1,0 +1,7 @@
+[gd_resource type="Resource" script_class="PlayerData" format=3 uid="uid://c6cglbaqdr8jh"]
+
+[ext_resource type="Script" uid="uid://cjdtr8ghuln7x" path="res://OtherPlayer/Data/player_data.gd" id="1_7vmf6"]
+
+[resource]
+script = ExtResource("1_7vmf6")
+speed = 2.0

@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://ce6dqfmkhmv8c"]
+
+[ext_resource type="Script" uid="uid://djbpriyxxaak7" path="res://PickUpSystem/Items/pickable.gd" id="1_jbm0g"]
+
+[node name="Node3D" type="Node3D" unique_id=816698910]
+script = ExtResource("1_jbm0g")
